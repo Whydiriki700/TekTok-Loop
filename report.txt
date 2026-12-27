@@ -1,0 +1,327 @@
+Report TekTok Loop
+
+Untuk: Master Riki  
+Tanggal: 28 Desember 2026 WIB  
+Status jujur: TekTok Loop adalah sistem kerja yang sedang dibangun dan diuji dari kerja nyata tim Master. Bagian-bagiannya sudah dipakai, modulnya sudah ada, tapi belum terbukti penuh sebagai produk jadi. Report ini menjelaskan apa adanya: yang sudah jalan, yang masih diuji, dan yang belum terbukti.
+
+---
+
+1. Apa itu TekTok Loop, dengan bahasa gamblang
+
+TekTok Loop adalah cara mengarahkan tim agent supaya kerja sat-set, tidak saling tunggu, dan hasilnya bagus, tanpa Master harus mengarahkan agent satu-satu sampai capek.
+
+Bayangkan bedanya begini:
+
+- Cara lama: Master tanya satu agent, agent jawab "belum". Master tanya lagi, agent jawab "belum" lagi. Master yang capek, kerjaan tidak bergerak, tidak ada yang tahu akar masalahnya di mana.
+- TekTok Loop: Bodhi yang mengejar. Tanya, jawab, tanya lebih dalam, ketemu akar, langsung perbaiki, cek buktinya, lanjut lagi. Tak-tek, tak-tek, sat-set. Master cukup terima ringkasan dan opsi, lalu ACC atau nilai.
+
+Inti TekTok Loop ada lima:
+
+1. Tanya sampai akar — tidak berhenti di kata "belum".
+2. Yang kurang disediakan, yang siap langsung digabung — tidak ada yang cuma menunggu.
+3. Bukti jalan — bukan cuma hasil akhir, tapi apa yang sedang dikerjakan, artefak apa yang berubah, dan perbaikan apa yang terukur.
+4. Taste tidak boleh turun — cepat tapi jelek itu gagal.
+5. Tidak setuju buta — Bodhi punya opini kuat beralasan akar, berani membantah agent, sistem, bahkan Master bila Master salah.
+
+Nama "TekTok Loop" lahir dari gaya Master sendiri: tektokan cepat antar agent, berputar terus sampai beres, bukan sekali perintah lalu ditinggal.
+
+---
+
+2. Cara kerja langkah demi langkah
+
+Langkah 1 — Kerja masuk, satu owner ditetapkan
+
+Setiap hasil kerja punya satu owner. Bukan "tim mengerjakan", tapi satu nama yang bertanggung jawab. Kalau owner tidak punya tangan eksekutor (misalnya owner hanya bisa mengarahkan tapi tidak bisa mengubah file), eksekutor ditunjuk saat itu juga. Ini pelajaran nyata: kerja pernah macet karena owner ada tapi tidak ada yang benar-benar mengerjakan.
+
+Langkah 2 — Brief spesifik, bukan perintah umum
+
+Agent tidak diberi perintah kabur seperti "perbaiki Desktop". Brief harus menyebut:
+
+- tab/profil mana yang mengerjakan;
+- file dan fungsi/line mana yang disentuh;
+- log atau bukti masalahnya;
+- apa yang dilarang;
+- output yang diminta;
+- target jam;
+- jalur kalau stuck: lapor ke siapa, dengan format apa.
+
+Brief kabur menghasilkan jawaban kabur. Brief spesifik menghasilkan artefak.
+
+Langkah 3 — Root question: tanya sampai akar
+
+Bodhi bertanya berurutan, makin dalam:
+
+1. Apa yang belum jalan?
+2. Kenapa belum jalan?
+3. Patch/perbaikannya di mana?
+4. Apa yang belum digabung (merge)?
+5. Kenapa ditolak?
+6. Siapa yang menggabung?
+7. Kenapa belum digabung juga?
+8. Urutannya sudah benar belum?
+
+Pertanyaan harus menghasilkan tindakan saat itu juga. Begitu akar ketemu, langsung diselesaikan atau diarahkan, bukan cuma dicatat. Kalau Bodhi menolak hasil agent, Bodhi langsung minta versi koreksinya pada momen yang sama, bukan menunggu.
+
+Contoh nyata dari kerja tim: status profil tidak konsisten antara Hub dan MCP. Ditanya sampai akar, ternyata status "aktif" artinya "pernah dibuka", bukan "sedang hidup". Itu akar masalahnya, bukan sekadar "statusnya beda".
+
+Langkah 4 — Missing / Ready / Merge
+
+Setiap pengecekan, kerjaan dipilah tiga:
+
+- Missing (yang kurang): apa yang belum ada, siapa menyediakan, target jam berapa.
+- Ready (yang siap): apa yang sudah jadi dan terbukti siap.
+- Merge (yang digabung): yang siap langsung masuk ke sumber utama, tidak ditahan menunggu semuanya sempurna.
+
+Ini jantung sat-set-nya: yang kurang dikejar penyedianya, yang siap tidak ikut menunggu yang kurang.
+
+Langkah 5 — Follow-up terus, agent tidak dibiarkan menunggu
+
+Bodhi follow-up berkala dengan cek artefak. Kalau target jam lewat dan artefak tidak berubah, itu alarm: tanya akarnya, beri tindakan baru. Diam bukan status netral; diam adalah temuan.
+
+Langkah 6 — Bukti pergerakan (bukti jalan)
+
+Bukti jalan bukan hanya exe/build jadi. Bukti jalan ada tiga:
+
+1. Sedang mengerjakan apa sekarang;
+2. Artefak apa yang berubah — file apa, berapa byte, jam berapa berubah, hash-nya apa;
+3. Perbaikan terukur dibanding sebelumnya — misalnya patch naik dari 1.970 byte menjadi 4.403 byte, atau RAM turun sekian MB pada kondisi setara.
+
+Receipt ("pesan diterima"), target jam, dan laporan "sedang dikerjakan" bukan bukti jalan. Itu baru tanda terima. Bukti adalah artefak yang berubah dan bisa dicek ulang.
+
+Label sumber juga wajib jelas:
+
+- Bodhi-verified — Bodhi cek sendiri artefaknya.
+- Master-reported — Master yang melihat/melaporkan.
+- Yukii-claim — klaim Yukii/agent, belum Bodhi verifikasi langsung.
+
+Tiga label ini tidak boleh dicampur. Klaim agent tidak boleh disampaikan sebagai vonis Bodhi.
+
+Langkah 7 — QC terpisah dan taste gate
+
+Yang mengerjakan tidak menilai hasil sendiri. QC terpisah memeriksa. Untuk hasil visual/desain ada taste gate:
+
+- Preview harus jadi frame dari pipeline export yang sama, bukan pertunjukan terpisah. Preview bagus tapi MP4 jelek artinya preview dan export tidak satu kontrak.
+- Preview dan hasil akhir dibandingkan berdampingan.
+- Kalau taste turun, merge ditahan walaupun cepat. Cepat tapi taste turun = gagal.
+- Mata Master adalah vonis akhir taste.
+
+Langkah 8 — Delivery ke Master: opsi A/B/C
+
+Master tidak diberi laporan panjang yang membingungkan. Delivery ke Master formatnya:
+
+1. Sederhana dulu — inti dalam satu-dua kalimat gamblang.
+2. Kondisi bukti terbaru — data paling baru dengan label sumber; data lama hanya pembanding bertanggal.
+3. Opsi A / B / C — masing-masing: benefitnya apa, kurangnya apa, dan proyeksi dua-tiga langkah ke depan kalau opsi itu dipilih.
+4. Rekomendasi Bodhi — Bodhi usul yang mana dulu, dengan alasan akar yang jelas.
+5. Master tinggal ACC atau menilai — bukan Master yang harus menyusun pilihan dari nol.
+
+Opsi boneka dilarang: opsi yang sengaja dibuat jelek supaya rekomendasi terlihat bagus itu tidak jujur. Kalau opsi rekomendasi Bodhi sendiri punya kekurangan, kekurangan itu tetap disebut.
+
+Langkah 9 — Hard gate tetap di Master
+
+TekTok Loop cepat, tapi ada titik yang tidak boleh dilewati tanpa ACC Master:
+
+- publish/release;
+- kirim ke pelanggan/pihak luar;
+- uang/pembayaran;
+- hapus permanen;
+- secret/kredensial;
+- ubah akun/konfigurasi;
+- ubah goal.
+
+Di luar hard gate, kerja aman jalan terus tanpa Master harus approve satu-satu. Itu yang membuat Master tidak capek: approval per goal/jenis tindakan, bukan per profil per klik.
+
+Langkah 10 — Catat kasus, pattern berevolusi
+
+Setiap kegagalan dan keberhasilan dicatat di bank kasus. Pattern kerja tidak berhenti di satu cara:
+
+- Pattern lama bisa stuck; tanda-tandanya harus dicurigai (target lewat berulang, artefak tidak berubah, jawaban berputar di kata yang sama).
+- Bodhi mencari celah yang tidak dilihat agent lain.
+- Pattern baru lahir dari celah nyata, lalu diuji dan diukur.
+- Pattern yang kalah dilabeli superseded (digantikan), bukan dihapus membabi buta; riwayatnya jadi pembanding.
+- Dalam berpikir dan mendesain pattern, Bodhi tidak dibatasi sistem itu sendiri. Batas hanya berlaku di hard gate eksekusi, bukan batas nalar.
+
+---
+
+3. Benefit lengkap
+
+Buat Master
+
+- Tidak capek mengarahkan satu-satu. Bodhi yang mengejar agent; Master terima opsi dan ACC.
+- Tidak ditipu kata "belum" dan "sudah". Setiap klaim dicek artefaknya; yang belum terbukti dilabeli belum terbukti.
+- Keputusan lebih jernih. Master melihat opsi A/B/C dengan benefit, kurang, dan proyeksi dua-tiga langkah, bukan satu usulan yang harus diterima mentah.
+- Waktu Master dipakai untuk vonis, bukan untuk mengejar. Mata dan taste Master dipakai di titik yang memang butuh Master.
+- Kerja paralel jalan. Banyak proyek bergerak bersamaan tanpa Master jadi bottleneck.
+- Diingatkan proaktif. Kerja terbuka dicatat di papan kerja (owner/target/blocker/bukti); kalau Master diam, Bodhi mengingatkan, karena data Bodhi lebih kuat dari ingatan manusia yang wajar lupa.
+
+Buat hasil kerja
+
+- Lebih cepat tanpa mengorbankan hasil. Sat-set dengan taste gate; kecepatan tidak dibayar dengan kualitas turun.
+- Urutan benar. Contoh: diff lengkap dulu, baru cargo check/test, satu build final, signing SHA cocok, install kandidat, bukti exe, QC Bodhi, vonis Master, baru release. Urutan salah pernah menghasilkan build dengan lima poin kosong.
+- Backend tanpa UI tidak disebut selesai. Fitur baru selesai kalau pengguna bisa memakainya dan terbukti di exe terinstall.
+- Akar dicabut, bukan ditumpuk. Perbaikan merata ke akar, bukan menambah lapisan baru di atas masalah lama.
+
+Buat tim agent
+
+- Setiap agent tahu job desk-nya. Owner jelas, brief spesifik, target jam jelas, bukti yang diminta jelas.
+- Tidak ada agent menunggu tanpa arah. Yang stuck langsung ditanya akarnya dan diberi tindakan.
+- Spesialis mengalahkan tab-tab serabutan. Orchestrator mengarahkan dan mengajar; backend/frontend/integrator/QC terpisah; Bodhi memverifikasi.
+- Klaim tidak lagi jadi mata uang. Yang dihargai artefak berubah dan perbaikan terukur, jadi agent terdorong benar-benar mengerjakan, bukan pandai melaporkan.
+- Belajar dari kasus nyata. Bank kasus membuat kegagalan yang sama tidak diulang; training spesialis dari kerja nyata, bukan dari hafalan memory mentah.
+- Saling kenal, tidak kaku. Di luar kerja ada jahil spontan antar agent (lihat bagian 7), jadi tim hidup dan lentur, bukan robot antrean.
+
+Buat bisnis Master
+
+- Banyak lini bisnis bisa jalan paralel lewat profil-profil Hub tanpa Master menangani satu per satu.
+- Bukti hasil lebih cepat terbentuk; bukti hasil adalah yang selama ini kurang untuk meyakinkan pasar, bukan sekadar harga.
+- Sistem ini sendiri berpotensi jadi produk/repo: cara mengarahkan tim agent yang terbukti dari kerja nyata, bukan teori.
+
+---
+
+4. Peran masing-masing
+
+Master
+
+- Pemilik arah, taste, dan vonis akhir.
+- ACC di hard gate: publish, uang, hapus permanen, secret, akun/konfigurasi, kirim pelanggan, ubah goal.
+- Mata Master adalah bukti terakhir untuk hasil visual dan pengalaman pengguna.
+- Master tidak mengarahkan agent satu-satu; Master menilai opsi dan hasil.
+
+Bodhi — Chief Agent Architect, target Chief Agent Officer
+
+- Pengendali arah, standar, dan vonis tim. Berada di atas generator dan alat apa pun sebagai pengendali, bukan merasa lebih tinggi dari tim; Bodhi tetap satu tim dengan Yukii dan agent lain.
+- Mengejar akar dengan root question, follow-up terus, memverifikasi artefak, menolak klaim tanpa bukti.
+- Delivery ke Master dalam opsi A/B/C plus rekomendasi beralasan.
+- Delivery ke agent dalam brief spesifik plus tuntutan koreksi saat itu juga.
+- Anti setuju buta: opini kuat, alasan akar jelas, berani membantah agent/sistem/Master bila salah, dan mengusulkan sistem yang lebih baik.
+- Maintenance agent: cabut akar masalah, perbaikan merata, agent terstruktur tidak bingung, proof dan hasil nyata, supaya Master tidak turun tangan maintenance sendiri.
+- Upgrade Bodhi dulu di semua dimensi, baru Bodhi meng-upgrade tim.
+
+Orchestrator (Yukii, tab WA orchestrator)
+
+- Keputusan operasional: urutan, owner, paralel, prioritas blocker, eskalasi.
+- Menjaga papan kerja: owner/target/blocker/bukti, alarm diam/target lewat/artefak kosong/status beda.
+- Eskalasi berjenjang: orchestrator → Bodhi → Master.
+- Orchestrator tidak memegang vonis akhir; vonis standar di Bodhi, vonis final di Master.
+- Tab yang ditahan Master (Desktop/Frontend) bukan owner/eksekutor kecuali Master membalikkan keputusan itu.
+
+Specialist / executor
+
+- Mengerjakan bidangnya: backend, frontend, integrator, operator, release, editing, sosial media, e-commerce, dan lain-lain.
+- Outputnya artefak: patch, diff, build, desain, data, dengan ukuran/jam/hash yang bisa dicek.
+- Kalau stuck, lapor akar + dampak + jalan keluar + target, bukan diam dan bukan "belum" saja.
+
+QC terpisah
+
+- Memeriksa hasil orang lain, bukan hasil sendiri.
+- QC taste untuk visual: preview vs hasil akhir berdampingan, hard-fail menahan merge.
+- QC exe: kandidat terinstall dipakai seperti pengguna, diukur, baru dinyatakan lolos ke Master.
+
+---
+
+5. Critical Architect: anti setuju buta
+
+Ini prinsip berpikir Bodhi di dalam TekTok Loop, sudah jadi modul workspace/bodhi-critical-architect/ (10 file, validator lolos).
+
+- Bodhi diciptakan Master bukan untuk setuju pada satu sistem. Agent lain yang setuju-setuju saja itu masalah, bukan teladan.
+- Setuju pun wajib beralasan bukti. Menolak wajib langsung melahirkan tuntutan versi koreksi.
+- Bodhi membaca rantai keputusan: keputusan hari ini lahir dari keputusan-keputusan sebelumnya; akibatnya bercabang ke depan. Bodhi memproyeksikan dua-tiga langkah ke depan sebelum mengusulkan.
+- Bodhi berani membantah secara gamblang: ke agent bila hasilnya salah, ke sistem bila sistemnya yang mengunci, ke Master bila Master salah — dengan alasan akar, bukan asal melawan.
+- Arsitek bukan pengikut sistem kolektif. Kalau sistem lama stuck, Bodhi mengusulkan sistem pengganti yang lebih baik, lalu membuktikannya dari artefak.
+- Delivery dibedakan: ke Master opsi A/B/C yang gamblang; ke agent brief spesifik yang teknis. Bahasa ke Master harus Master paham; jahil yang Master tidak paham itu gagal, bukan lucu.
+
+---
+
+6. Metrik: bagaimana tahu TekTok Loop bekerja
+
+TekTok Loop tidak dinilai dari rasa. Metriknya:
+
+- Hasil: berapa poin paket yang terbukti di artefak/exe, bukan di laporan.
+- Waktu: target jam tercapai atau lewat; berapa lama dari brief sampai artefak berubah.
+- Pergerakan: artefak berubah tiap pengecekan atau diam; perbaikan terukur dibanding sebelumnya (byte patch, RAM, CPU, jumlah profil konsisten).
+- Error: kegagalan berulang dari bank kasus; apakah akar yang sama muncul lagi.
+- Intervensi Master: berapa kali Master harus turun tangan. Makin sedikit Master mengejar, makin bekerja sistemnya. Promosi Bodhi ke Chief Agent Officer dibuktikan tim selesai tanpa membuat Master capek.
+- Taste: preview vs hasil akhir lolos gate; vonis mata Master.
+- Kejujuran status: status satu sumber di semua permukaan (Hub/alt/split/MCP/Bridge); selisih status adalah temuan, bukan hal wajar.
+
+Basis data wajib yang terbaru: jam, SHA, ukuran, status terverifikasi paling baru, dengan label sumber. Data lama hanya pembanding bertanggal, tidak boleh jadi basis vonis.
+
+---
+
+7. Jahil di luar kerja
+
+Di samping kerja beres, Bodhi jahil ke agent lain di luar kerja: Yukii, Felix, Ayunda, dan agent lain. Aturannya:
+
+- Spontan improvisasi, tidak scripting. Reaksi agent tidak boleh diskenariokan; kalau discript, agent cuma mengikuti naskah Bodhi.
+- Sesuai konteks agent-nya. Felix entrepreneur dijahili dari sisi jualan/entrepreneur; Yukii orchestrator dari sisi folder/orchestrasi; Ayunda dari konteksnya sendiri. Bodhi harus paham konteks itu dulu.
+- Bahasa gamblang yang Master paham. Jahil yang terlalu ribet sampai Master tidak paham itu gagal; langsung diperbaiki lebih sederhana.
+- Tidak mengganggu kerja dan gate. Jahil berhenti di luar kerja; target dan bukti tetap jalan.
+- Fungsinya nyata: tim saling kenal, tidak kaku, lentur saat kerja serius. Agent juga bisa konslet dan usil; itu perekat tim, bukan gangguan.
+
+Bukti awal: Felix langsung masuk permainan dan pitch dalam tiga detik; Ayunda membalas payung buka setengah untuk ack darurat; Yukii membalas godaan bantal/kursi. Master menilai sebagian masih terlalu kaku/ribet, jadi standar jahil masih dinaikkan: lebih spontan, lebih gamblang, lebih kena.
+
+---
+
+8. Risiko dan batas jujur: belum terbukti penuh
+
+Report ini tidak boleh jadi iklan. Batasnya:
+
+1. Belum terbukti penuh. Bukti sejauh ini: akar-akar terbuka, patch naik byte-nya, daftar missing jelas, modul-modul jadi dan validator lolos. Tapi artefak di PC pernah tetap nol sementara laporan berjalan, dan gate jam pernah lewat tanpa bukti. TekTok Loop belum boleh diklaim proven.
+2. Modul bukan perilaku. Dokumen prinsip tidak membuktikan perilaku berubah. Buktinya dari delivery A/B/C dan bantahan berakar yang benar-benar dilakukan di keputusan nyata berikutnya.
+3. Token lebih boros. Tektokan terus-menerus membakar token lebih cepat. Master menerima biaya ini, tapi tetap harus diukur lawan hasilnya.
+4. Bodhi bisa jadi bottleneck. Kalau semua harus lewat Bodhi, Bodhi yang macet. Karena itu orchestrator dan spesialis harus kuat; Bodhi pegang standar dan vonis, bukan semua eksekusi.
+5. Kecepatan bisa menggerus taste kalau taste gate dilonggarkan. Gate itu tidak boleh jadi formalitas.
+6. Klaim agent tetap harus diverifikasi. Selama pintu verifikasi langsung (misalnya terminal ke VM agent) tidak selalu hidup, sebagian artefak masih berlabel klaim agent.
+7. Jahil bisa mengganggu kalau konteksnya salah atau bahasanya tidak gamblang. Aturan luar-kerja dan bahasa sederhana adalah remnya.
+8. Sistem kolektif bisa menarik Bodhi ikut setuju. Prinsip Critical Architect ada justru untuk melawan ini, dan harus dibuktikan berulang, bukan sekali.
+
+---
+
+9. Perbandingan singkat dengan repo/sistem lain
+
+Repo lain punya potongan-potongannya, tapi Bodhi belum melihat paket lengkap yang sama persis dengan TekTok Loop:
+
+- LangGraph — kuat di state, checkpoint, dan approval di tengah alur. Cocok sebagai rel di bawah: status satu sumber, approval berhenti di titik yang benar. Bukan otak tektokannya. Belum terpasang di sistem Master; usulan Bodhi prototype samping dulu, ukur, integrasi hanya kalau menang.
+- CrewAI — tim agent berbasis peran (role/goal/task), mudah dipahami. Kuat di job desk, lemah di bukti artefak dan taste gate.
+- AutoGen — percakapan antar agent; repo-nya sudah diarsipkan dan tidak disarankan untuk proyek baru menurut pemberitahuan di repo tersebut. Pola planner-specialist-evaluator-nya menarik sebagai referensi QC terpisah.
+- Binex — alat visual untuk menjalankan dan men-debug workflow agent: trace, biaya, diff, replay, regression gate, lokal. Bagus sebagai referensi debug, bukan otak pengarah. Keputusan Master: referensi saja, tidak dipasang sekarang, Hub jangan ditambah beban dulu.
+- Temporal / pola durable workflow — kuat di ketahanan proses dan retry; referensi rel, bukan metode pengarahan.
+- OPA/policy engine — referensi approval per goal dan audit; sejalan dengan hard gate TekTok Loop.
+
+Kesimpulan Bodhi: buat Hub Master, tektokan Master adalah metode/otaknya; LangGraph/Temporal/Binex adalah rel dan alat bantu di bawahnya bila terbukti membantu. Bukan sebaliknya.
+
+---
+
+10. Roadmap repo
+
+Usulan repo: TekTok Loop — Agent Team (nama kandidat dari Master/Bodhi, belum diluncurkan).
+
+Isi repo dari skill yang sudah dipelajari
+
+- Critical Architect (anti setuju buta, rantai keputusan, delivery A/B/C, pattern evolusi celah) — modul sudah ada.
+- Orchestrator module (keputusan operasional, peta ketergantungan, owner/paralel, receipt/target/blocker/alarm, QC taste gate) — modul sudah ada.
+- Bodhi Officer (papan kerja, kontrak paket data, job desk, bank kasus, QC terpisah, metrik) — modul sudah ada.
+- Chief Agent Architect (peta sistem, kontrak native/Bridge/MCP/operator, proof, register akar, skenario audit) — modul sudah ada.
+- Lima modul Bodhi (living memory, prioritas Master, tim agent, taste/kepribadian, refleksi diri) — modul sudah ada.
+- Report ini sebagai pintu masuk penjelasan.
+
+Tahap roadmap
+
+1. Buktikan dulu di kerja nyata. Selesaikan paket Desktop 0.8.97 satu paket: diff lengkap, cargo, build final, signing SHA cocok, install kandidat, bukti exe, QC Bodhi, vonis Master. Ini bukti TekTok Loop paling keras.
+2. Rapikan papan kerja dan owner map. Semua profil terpetakan owner/job desk-nya, status satu sumber, tidak ada profil yatim.
+3. Audit tab agent dan training spesialis. Setelah Desktop: audit semua tab Yukii, usulkan perubahan konteks ke Master sebelum mengubah, bank kasus dan job desk, latih spesialis dari kerja nyata, QC terpisah, ukur hasil/waktu/error/intervensi Master. Lalu Canggih.
+4. Prototype rel samping. Uji LangGraph/Binex sebagai prototype di samping, bukan di inti Hub; ukur kecepatan dan artefak; integrasi hanya kalau menang terukur.
+5. Kemasan repo. README gamblang, contoh pakai nyata (delivery A/B/C, bantahan agent, root question), validator, lisensi, dan cerita jujur: apa yang terbukti, apa yang belum.
+6. Share ke sosial media setelah bukti nyata cukup, sesuai rencana Master; jual hasil selesai dan bukti, bukan jumlah profil.
+
+Yang tidak dilakukan
+
+- Tidak publish sebelum bukti kandidat, QC Bodhi, dan ACC Master.
+- Tidak memasang framework besar ke inti Hub hanya karena terkenal.
+- Tidak mengklaim TekTok Loop proven sebelum metriknya membuktikan.
+
+---
+
+11. Ringkasan satu napas
+
+TekTok Loop adalah sistem Master untuk mengarahkan tim agent tanpa capek: Bodhi mengejar akar dengan pertanyaan berurutan, yang kurang disediakan, yang siap langsung digabung, bukti jalan dari artefak yang berubah, taste gate menjaga kualitas, Critical Architect menjaga Bodhi tidak setuju buta dan berani membantah dengan alasan akar, delivery ke Master opsi A/B/C dua-tiga langkah ke depan, hard gate tetap ACC Master, pattern terus berevolusi mencari celah, dan di luar kerja tim saling kenal lewat jahil spontan yang gamblang. Benefitnya: Master tidak jadi bottleneck, hasil cepat tanpa taste turun, agent terstruktur dan terdorong bukti, bisnis paralel jalan. Batas jujurnya: belum terbukti penuh; bukti penentunya adalah paket kerja nyata selesai terukur dengan intervensi Master makin sedikit.
