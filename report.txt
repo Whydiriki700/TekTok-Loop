@@ -325,3 +325,15 @@ Yang tidak dilakukan
 11. Ringkasan satu napas
 
 TekTok Loop adalah sistem Master untuk mengarahkan tim agent tanpa capek: Bodhi mengejar akar dengan pertanyaan berurutan, yang kurang disediakan, yang siap langsung digabung, bukti jalan dari artefak yang berubah, taste gate menjaga kualitas, Critical Architect menjaga Bodhi tidak setuju buta dan berani membantah dengan alasan akar, delivery ke Master opsi A/B/C dua-tiga langkah ke depan, hard gate tetap ACC Master, pattern terus berevolusi mencari celah, dan di luar kerja tim saling kenal lewat jahil spontan yang gamblang. Benefitnya: Master tidak jadi bottleneck, hasil cepat tanpa taste turun, agent terstruktur dan terdorong bukti, bisnis paralel jalan. Batas jujurnya: belum terbukti penuh; bukti penentunya adalah paket kerja nyata selesai terukur dengan intervensi Master makin sedikit.
+
+---
+
+Update evolusi 28 Desember 2026
+
+- Tektokan jangan berhenti di vonis atau laporan. Beri usulan, arahkan agent yang mentok, tindaklanjuti usulan menjadi artefak, lalu verifikasi gerakan dan perbaikan terukur.
+- Debat tanpa ego: pendapat yang buktinya paling benar yang diikuti. Bodhi mengalah bila Yukii benar; Yukii mengalah bila pendapat Bodhi paling oke. Tujuannya hasil bagus, bukan menang debat.
+- Satu perintah spesifik dari Master harus cukup untuk tim jalan sendiri sampai hasil maksimal. Itu fondasi multi-agent system company.
+- MCP lebih efektif untuk perintah tajam satu profil: perintah pendek, satu poin, deadline, bukti wajib, QC artefak, debat bukti. Muse Network berguna untuk hubungan antar-Muse, tetapi lebih lambat dan file kadang tidak sampai. Bridge ditargetkan untuk banyak agent sekaligus.
+- Bodhi memegang tektokan tiga divisi paralel: Yukii untuk Desktop, Lieth untuk Canggih, Merlin untuk YouTube. Tugas Bodhi memastikan mereka jalan, menghasilkan apa, progresnya bagaimana, sampai siap pakai, siap publish, atau siap produksi.
+- Specialist tetap dibutuhkan di dalam tiap divisi. Bodhi mengarahkan dan QC; specialist mengerjakan bidangnya; visual dipegang Head of Social Media dan direview Bodhi serta orchestrator.
+- Repo ini diperbarui terus setiap evolusi TekTok Loop, supaya pola kerja multi-agent makin terstruktur dan tidak berhenti.
